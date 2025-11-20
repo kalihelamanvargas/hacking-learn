@@ -1,0 +1,20 @@
+1.Lexical analysis
+2.Parsing
+3.Semantic Analysis
+4.Optimization
+5.Code Generation
+
+
+1Lexical anaylisis: 
+if x == y then z=1; elsez=2; //eparar tokens y alidar su ciherencia
+
+
+2.Parsing: 
+This line is a longer sentence ( separete thIS LINE AS SUBJETC. LINE AS NOUN, CONSIDERAR ESPACIOS TAMBIEN (OBJECT NOUN ))
+
+3.Semantic analysis(uunderstand the meaning)
+ex: jack said jerry left his Assignment at home ( means this jack or jerry left his assignment at home?)
+
+4Optimization
+ex x=y*0 -> change to -> x=0;
+5 produir assmbly Code-> translation

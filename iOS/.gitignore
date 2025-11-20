@@ -1,0 +1,3 @@
+# Ignorar directorios internos de iOS
+iOS/darwin-xnu/
+iOS/xnu/

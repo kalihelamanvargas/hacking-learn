@@ -1,0 +1,2 @@
+git clone https://github.com/apple/darwin-xnu
+git clone https://github.com/apple-oss-distributions/xnu.git

@@ -1,0 +1,131 @@
+ARMv7 (2007)
+Modos de instrucción
+
+A32 (ARM clásico, 32-bit)
+
+T32 / Thumb-2 (mezcla de instrucciones de 16 y 32 bits para densidad de código)
+
+Extensiones clave
+
+NEON (Advanced SIMD): operaciones vectoriales de 128 bits
+
+VFPv3: FP de simple y doble precisión
+
+TrustZone: instrucciones de cambio de mundo seguro (SMC, PSR bits)
+
+Compilación
+
+Por defecto genera A32; con -mthumb o -mthumb-interwork pasa a T32.
+
+Soporte de barreras de memoria (DMB, DSB, ISB) para coherencia en multicore.
+
+
+
+
+
+
+ARMv8 (2011)
+ISA dual-state
+
+AArch64 (A64): modo nativo 64 bit con 31 registros de propósito general de 64 bits.
+
+AArch32 (A32/T32): compatibilidad con ARMv7.
+
+Nuevas instrucciones
+
+64-bit arithmetic/logical: ADD, SUB, MOV para registros de 64 bits
+
+Load/store pair: LDP, STP para pares de registros (mejora de throughput)
+
+System registers: MSR, MRS ampliados para configuraciones de virtualización
+
+Cripto en ISA:
+
+AES: AESD, AESE, AESC, AESIMC
+
+SHA: SHA1C, SHA256H, etc.
+
+CRC32: CRC32B, CRC32W, …
+
+Virtualización: HVC (hypervisor call) y nuevos campos en registros de estado.
+
+Compilación
+
+Opciones -march=armv8-a y -mcpu=cortex-a53…
+
+Soporte de interleaving A32/A64 en un mismo binario (ELF multilib).
+
+
+
+
+
+
+ARMv9 (2021)
+Bajo ARMv9, la evolución se distribuye en revisiones ARMv9.0–ARMv9.6, pero estos son los bloques principales de nuevas instrucciones:
+
+Seguridad avanzada
+
+Pointer Authentication (PAC): PACIA, PACIB, AUTIA, AUTIB, …
+
+Branch Target Identification (BTI): nueva clase de instrucciones de rama segura (BTI c0)
+
+Memory Tagging Extension (MTE):
+
+Etiquetado de memoria: STG, LDG, TAGB, TAG
+
+Comparación de tags en carga/almacenamiento de bytes
+
+Confidential Compute Architecture (CCA): instrucciones para enclave seguro (documentación ARM).
+
+Vectorización y ML
+
+SVE2 (Scalable Vector Extension v2):
+
+Instrucciones de vector de longitud variable: FMADD, SVADD, SVLSL…
+
+Operaciones de predicado: PTRUE, CNTW, …
+
+SME (Scalable Matrix Extension):
+
+Operaciones de matrices: MMLA (Matrix Multiply-Accumulate), PTXRD, …
+
+Revisiones menores (v9.1–v9.6) introducen sparse tensor support, optimizaciones de tiling y extensiones específicas para inferencia.
+
+FF-A (Firmware Framework for Arm)
+
+No es ISA puro, pero añade llamadas definidas (FFA_MSG_SEND, FFA_PARTITION_INFO_GET) para comunicación seguro entre firmware y hypervisor.
+
+
+
+
+
+
+ARMv10 (Roadmap preliminar)
+Aunque Arm Holdings no ha publicado aún el detalle completo de ARMv10, se espera que incluya:
+
+SVE3: ampliaciones aún más ricas para ML (más instrucciones de reducción, convolución).
+
+RISC-V interoperability: instrucciones puente para facilitar interop con submódulos RISC-V integrados.
+
+Quantum-resistant crypto ops: instrucciones de post-quantum (p. ej. lattice-based).
+
+ISA tightening: eliminación gradual de AArch32 en perfiles altos; sólo AArch64+SVE.
+
+Resumen comparativo de instrucciones
+Generación	Nuevos modos	Instrucciones destacadas	Seguridad / ML
+v7	A32, T32	ADD, SUB, MOV (32 bit); NEON SIMD; VFPv3; TrustZone (SMC)	NEON para multimedia
+v8	AArch64, A32	LDP/STP; cripto AES/SHA/CRC; HVC	AES/SHA en ISA; virtualización hardware
+v9	A64	PAC/BTI; MTE tags; SVE2 vector; SME matrix ops; FF-A calls	PAC & MTE; SVE2 + SME para IA
+v10†	A64 sólo?	(esperado) SVE3, post-quantum crypto, RISC-V bridge	Extensiones IA más profundas; PQC crypto
+
+† ARMv10 aún en diseño, basado en comunicaciones oficiales de ARM.
+
+¿Cómo afectan al compilador?
+
+Cada ISA introduce nuevos patrones de generación de código y optimizaciones en GCC/Clang bajo -march y -mcpu.
+
+Por ejemplo, con -march=armv9-a -msve-vector-bits=512 LLVM generará bucles vectorizados usando SVE2 en vez de NEON.
+
+La introducción de PAC/MTE requiere que el linker y runtime inserten trampas (esr_elX) para excepciones de tag/pointer-auth.
+
+Con esto tienes una visión clara de cómo, de ARMv7 a ARMv10, el conjunto de instrucciones ha evolucionado para cubrir nuevas necesidades de seguridad, multimedia y cómputo de alto nivel.
